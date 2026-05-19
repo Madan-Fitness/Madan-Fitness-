@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Madan Fitness Gym — Premier Fitness | Bahrain</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e2c16a;
+    --gold-dim: rgba(201,168,76,0.15);
+    --black: #080808;
+    --dark: #111111;
+    --card: #161616;
+    --border: rgba(201,168,76,0.2);
+    --text: #d4d0c8;
+    --muted: #7a7570;
+    --white: #f5f2eb;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Outfit', sans-serif; background: var(--black); color: var(--text); overflow-x: hidden; }
+  h1,h2,h3,h4 { font-family: 'Cormorant Garamond', serif; }
+  em { font-style: italic; color: var(--gold); }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; width: 100%; object-fit: cover; }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 72px;
+    background: rgba(8,8,8,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: all .3s;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .logo-mark {
+    width: 40px; height: 40px; background: var(--gold);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 18px; color: #000; flex-shrink: 0;
+  }
+  .logo-text { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 20px; letter-spacing: 1px; color: var(--white); line-height: 1.1; }
+  .logo-sub { font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; }
+  .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); transition: color .2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--gold); transition: width .3s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+  .btn-nav { padding: 10px 24px; background: var(--gold); color: #000; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; border: none; cursor: pointer; transition: all .2s; display: inline-block; }
+  .btn-nav:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--gold); transition: all .3s; }
+  .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: rgba(8,8,8,0.98); backdrop-filter: blur(20px); padding: 32px 5%; flex-direction: column; gap: 24px; border-bottom: 1px solid var(--border); z-index: 998; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--text); padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .mobile-menu .btn-nav { text-align: center; }
+
+  /* ─── HERO ─── */
+  .hero { position: relative; height: 100vh; min-height: 620px; overflow: hidden; display: flex; align-items: center; }
+  .carousel { position: absolute; inset: 0; }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .slide.active { opacity: 1; }
+  .slide-bg { width: 100%; height: 100%; background-size: cover; background-position: center; transform: scale(1.05); transition: transform 6s ease; }
+  .slide.active .slide-bg { transform: scale(1); }
+
+  .slide:nth-child(1) .slide-bg { background: linear-gradient(135deg, #1a0a00 0%, #2d1a05 40%, #080808 100%); }
+  .slide:nth-child(2) .slide-bg { background: linear-gradient(135deg, #0a001a 0%, #150528 40%, #080808 100%); }
+  .slide:nth-child(3) .slide-bg { background: linear-gradient(135deg, #001a10 0%, #052814 40%, #080808 100%); }
+  .slide:nth-child(4) .slide-bg { background: linear-gradient(135deg, #1a0010 0%, #280518 40%, #080808 100%); }
+  .slide:nth-child(5) .slide-bg { background: linear-gradient(135deg, #0a1a00 0%, #141f05 40%, #080808 100%); }
+
+  /* Gold radial glow on slides */
+  .slide::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 75% 50%, rgba(201,168,76,0.07) 0%, transparent 65%); z-index: 1; pointer-events: none; }
+
+  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(8,8,8,0.88) 45%, rgba(8,8,8,0.25) 100%); z-index: 2; }
+  .hero-content { position: relative; z-index: 3; padding: 0 5%; max-width: 800px; }
+  .hero-label { font-size: 11px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+  .hero-label::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
+  .hero-title { font-size: clamp(52px, 8vw, 96px); font-weight: 700; line-height: 1.0; color: var(--white); margin-bottom: 24px; letter-spacing: -1px; }
+  .hero-desc { font-size: 16px; line-height: 1.7; color: var(--muted); max-width: 480px; margin-bottom: 40px; font-weight: 300; }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary { padding: 16px 36px; background: var(--gold); color: #000; font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border: none; transition: all .25s; display: inline-block; }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
+  .btn-outline { padding: 16px 36px; background: transparent; color: var(--white); font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border: 1px solid rgba(255,255,255,0.3); transition: all .25s; display: inline-block; }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-stats { position: absolute; bottom: 0; left: 0; right: 0; z-index: 3; display: flex; background: rgba(8,8,8,0.88); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+  .stat-item { flex: 1; padding: 24px 20px; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .stat-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  .carousel-dots { position: absolute; bottom: 110px; right: 5%; z-index: 4; display: flex; gap: 8px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: all .3s; }
+  .dot.active { background: var(--gold); transform: scale(1.4); }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap { background: var(--gold); padding: 14px 0; overflow: hidden; }
+  .marquee-track { display: flex; animation: marquee 22s linear infinite; white-space: nowrap; }
+  .marquee-item { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #000; padding: 0 32px; flex-shrink: 0; }
+  .marquee-item::after { content: '◆'; margin-left: 32px; opacity: 0.4; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 120px 5%; }
+  .section-label { font-size: 10px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .section-label::before { content: ''; width: 30px; height: 1px; background: var(--gold); }
+  .section-title { font-size: clamp(36px, 5vw, 64px); font-weight: 600; line-height: 1.1; color: var(--white); margin-bottom: 20px; }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--dark); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .about-text p { color: var(--muted); line-height: 1.8; margin-bottom: 20px; font-size: 15px; font-weight: 300; }
+  .btn-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-top: 16px; border-bottom: 1px solid var(--gold); padding-bottom: 4px; transition: gap .3s; }
+  .btn-link:hover { gap: 16px; }
+
+  .about-visual { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 10px; }
+  .about-img { position: relative; overflow: hidden; }
+  .about-img:first-child { grid-row: span 2; }
+  .img-inner { width: 100%; aspect-ratio: 4/3; display: flex; align-items: flex-end; padding: 16px; position: relative; overflow: hidden; }
+  .about-img:first-child .img-inner { aspect-ratio: 3/4; }
+  .about-img:nth-child(1) .img-inner { background: linear-gradient(160deg, #1c1206 0%, #2a1a08 60%, #0d0d0d 100%); }
+  .about-img:nth-child(2) .img-inner { background: linear-gradient(160deg, #060c1c 0%, #081a2a 60%, #0d0d0d 100%); }
+  .about-img:nth-child(3) .img-inner { background: linear-gradient(160deg, #060c1c 0%, #101a28 60%, #0d0d0d 100%); }
+  .about-img::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.85) 0%, transparent 55%); z-index: 1; }
+  .img-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -60%); font-size: 64px; opacity: 0.07; z-index: 0; }
+  .img-badge { position: relative; z-index: 2; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-family: 'Outfit', sans-serif; }
+
+  .about-stat-badge { position: absolute; top: -20px; right: -20px; background: var(--gold); color: #000; padding: 20px; text-align: center; z-index: 5; }
+  .about-stat-badge .num { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 700; line-height: 1; display: block; }
+  .about-stat-badge .lbl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; display: block; margin-top: 4px; }
+
+  /* ─── PROGRAMS ─── */
+  .programs-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .programs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .program-card { background: var(--card); padding: 48px 32px; border: 1px solid transparent; transition: all .3s; position: relative; overflow: hidden; }
+  .program-card::before { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: var(--gold); transition: width .4s; }
+  .program-card:hover { border-color: var(--border); transform: translateY(-4px); }
+  .program-card:hover::before { width: 100%; }
+  .program-icon { font-size: 40px; margin-bottom: 24px; display: block; }
+  .program-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+  .program-desc { font-size: 14px; line-height: 1.7; color: var(--muted); font-weight: 300; }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar { background: var(--gold); padding: 60px 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 40px; }
+  .stats-bar .sitem { text-align: center; }
+  .stats-bar .snum { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 700; color: #000; line-height: 1; display: block; }
+  .stats-bar .slbl { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(0,0,0,0.55); margin-top: 6px; display: block; }
+
+  /* ─── BRANCHES ─── */
+  .branches { background: var(--dark); }
+  .branches-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+  .branches-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .branch-card { background: var(--card); overflow: hidden; border: 1px solid transparent; transition: border-color .3s; }
+  .branch-card:hover { border-color: var(--border); }
+  .branch-img { height: 240px; position: relative; overflow: hidden; }
+  .branch-img-bg { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 80px; opacity: 0.12; transition: transform .5s; }
+  .branch-card:hover .branch-img-bg { transform: scale(1.06); }
+  .b1bg { background: linear-gradient(160deg, #1c1206 0%, #2a1a08 60%, #0d0d0d 100%); }
+  .b2bg { background: linear-gradient(160deg, #060c1c 0%, #0d1a28 60%, #0d0d0d 100%); }
+  .branch-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,8,8,0.92) 0%, transparent 65%); }
+  .branch-badge { position: absolute; top: 20px; left: 20px; z-index: 2; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; }
+  .badge-gold { background: var(--gold); color: #000; }
+  .badge-white { background: var(--white); color: #000; }
+  .branch-info { padding: 32px; }
+  .branch-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; color: var(--white); margin-bottom: 16px; }
+  .branch-meta { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .branch-meta-item { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-weight: 300; }
+  .branch-meta-item .ico { color: var(--gold); flex-shrink: 0; }
+  .branch-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tag { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); border: 1px solid var(--border); padding: 5px 12px; }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner { padding: 140px 5%; background: var(--dark); position: relative; overflow: hidden; text-align: center; }
+  .cta-banner::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 55%), radial-gradient(ellipse at 80% 50%, rgba(201,168,76,0.07) 0%, transparent 55%); }
+  .cta-banner-content { position: relative; z-index: 1; }
+  .cta-banner .section-title { font-size: clamp(42px, 6vw, 80px); }
+  .cta-banner p { color: var(--muted); max-width: 500px; margin: 0 auto 40px; font-weight: 300; font-size: 15px; line-height: 1.7; }
+  .cta-banner .hero-btns { justify-content: center; }
+  .deco-line { width: 1px; height: 80px; background: linear-gradient(to bottom, transparent, var(--gold), transparent); margin: 0 auto 40px; }
+
+  /* ─── MEMBERSHIP ─── */
+  .membership { background: var(--black); }
+  .membership-header { margin-bottom: 64px; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; max-width: 960px; margin: 0 auto 40px; }
+  .plan-card { background: var(--card); padding: 48px 36px; border: 1px solid transparent; position: relative; transition: all .3s; }
+  .plan-card.featured { border-color: var(--gold); background: linear-gradient(160deg, #1c1206 0%, var(--card) 100%); }
+  .plan-card:hover { transform: translateY(-4px); }
+  .plan-card.featured:hover { box-shadow: 0 20px 60px rgba(201,168,76,0.15); }
+  .plan-badge { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #000; font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 5px 20px; white-space: nowrap; }
+  .plan-tier { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .plan-name { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 600; color: var(--white); margin-bottom: 32px; }
+  .plan-features { list-style: none; margin-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .plan-features li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text); font-weight: 300; }
+  .plan-features li::before { content: '—'; color: var(--gold); font-size: 12px; flex-shrink: 0; }
+  .btn-plan { width: 100%; padding: 16px; font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; cursor: pointer; border: none; transition: all .25s; display: block; text-align: center; }
+  .btn-plan-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-plan-outline:hover { background: var(--gold); color: #000; }
+  .btn-plan-filled { background: var(--gold); color: #000; }
+  .btn-plan-filled:hover { background: var(--gold-light); }
+  .plans-link { text-align: center; }
+  .plans-link a { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 2px; transition: color .2s; }
+  .plans-link a:hover { color: var(--gold); }
+
+  /* ─── CONTACT STRIP ─── */
+  .contact-strip { background: var(--gold); padding: 80px 5%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 40px; align-items: center; }
+  .contact-strip h3 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 600; color: #000; margin-bottom: 8px; }
+  .contact-strip > div > p { font-size: 14px; color: rgba(0,0,0,0.6); font-weight: 300; }
+  .c-divider { width: 1px; height: 80px; background: rgba(0,0,0,0.2); }
+  .contact-right { display: flex; flex-direction: column; gap: 12px; }
+  .contact-item { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(0,0,0,0.7); }
+  .contact-item strong { color: #000; }
+  .btn-dark { margin-top: 16px; padding: 14px 32px; background: #000; color: var(--gold); font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; display: inline-block; transition: all .25s; cursor: pointer; }
+  .btn-dark:hover { background: #111; transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer { background: #040404; padding: 80px 5% 40px; border-top: 1px solid var(--border); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px; margin-bottom: 60px; }
+  .footer-brand-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; color: var(--white); display: block; }
+  .footer-brand-sub { font-size: 10px; letter-spacing: 3px; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 20px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; color: var(--muted); font-weight: 300; max-width: 280px; }
+  .footer-socials { display: flex; gap: 12px; margin-top: 24px; }
+  .social-btn { width: 38px; height: 38px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 11px; font-weight: 600; letter-spacing: 0; transition: all .2s; cursor: pointer; }
+  .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .footer-col h4 { font-family: 'Outfit', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col ul li a { font-size: 14px; color: var(--muted); transition: color .2s; font-weight: 300; }
+  .footer-col ul li a:hover { color: var(--white); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); font-weight: 300; }
+
+  /* ─── WHATSAPP FLOAT BUTTON ─── */
+  .whatsapp-float {
+    position: fixed; bottom: 28px; right: 28px; z-index: 9999;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,0.6); }
+  .whatsapp-float svg { width: 32px; height: 32px; fill: #fff; }
+  .whatsapp-tooltip {
+    position: absolute; right: 70px; top: 50%; transform: translateY(-50%);
+    background: #111; color: #fff; font-size: 12px; font-family: 'Outfit', sans-serif;
+    letter-spacing: 1px; white-space: nowrap; padding: 7px 14px; border-radius: 4px;
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .rd1 { transition-delay: .1s; }
+  .rd2 { transition-delay: .2s; }
+  .rd3 { transition-delay: .3s; }
+  .rd4 { transition-delay: .4s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .programs-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-strip { grid-template-columns: 1fr; text-align: center; }
+    .c-divider { display: none; }
+    .contact-right { align-items: center; }
+  }
+  @media (max-width: 768px) {
+    .nav-links, .btn-nav { display: none; }
+    .hamburger { display: flex; }
+    .about-grid { grid-template-columns: 1fr; }
+    .branches-grid { grid-template-columns: 1fr; }
+    .plans-grid { grid-template-columns: 1fr; max-width: 400px; }
+    .hero-stats { position: relative; flex-wrap: wrap; }
+    .stat-item { flex: 1 1 50%; }
+    .hero { height: auto; min-height: 100vh; }
+    section { padding: 80px 5%; }
+    .programs-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .branches-header, .programs-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .about-stat-badge { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="logo-mark">M</div>
+    <div>
+      <div class="logo-text">MADAN FITNESS GYM</div>
+      <div class="logo-sub">Premier Fitness · Bahrain</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#branches">Branch</a></li>
+    <li><a href="#membership">Membership</a></li>
+  </ul>
+  <a href="#contact" class="btn-nav">Join Now</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#programs" onclick="toggleMenu()">Programs</a>
+  <a href="#branches" onclick="toggleMenu()">Branch</a>
+  <a href="#membership" onclick="toggleMenu()">Membership</a>
+  <a href="#contact" class="btn-nav" onclick="toggleMenu()">Join Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="carousel" id="carousel">
+    <div class="slide active"><div class="slide-bg"></div></div>
+    <div class="slide"><div class="slide-bg"></div></div>
+    <div class="slide"><div class="slide-bg"></div></div>
+    <div class="slide"><div class="slide-bg"></div></div>
+    <div class="slide"><div class="slide-bg"></div></div>
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-label">Premier Fitness · Bahrain</div>
+    <h1 class="hero-title">Where Strength<br><em>Meets Purpose</em></h1>
+    <p class="hero-desc">
+      Bahrain's premium fitness destination — elite coaching, world-class facilities,
+      and a community built for those who demand more from their training.
+    </p>
+    <div class="hero-btns">
+      <a href="#membership" class="btn-primary">View Memberships</a>
+      <a href="#contact" class="btn-outline">Get Started</a>
+    </div>
+  </div>
+
+  <div class="carousel-dots" id="dots"></div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label">Years Strong</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="1200" data-suffix="+">0</div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="20" data-suffix="+">0</div>
+      <div class="stat-label">Expert Trainers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" data-target="8" data-suffix="+">0</div>
+      <div class="stat-label">Programs</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee">
+    <span class="marquee-item">Personal Training</span>
+    <span class="marquee-item">Group Classes</span>
+    <span class="marquee-item">Ladies Gym</span>
+    <span class="marquee-item">CrossFit</span>
+    <span class="marquee-item">Mixed Floor</span>
+    <span class="marquee-item">Strength Zone</span>
+    <span class="marquee-item">Nutrition Guidance</span>
+    <span class="marquee-item">Smart Entry</span>
+    <span class="marquee-item">Personal Training</span>
+    <span class="marquee-item">Group Classes</span>
+    <span class="marquee-item">Ladies Gym</span>
+    <span class="marquee-item">CrossFit</span>
+    <span class="marquee-item">Mixed Floor</span>
+    <span class="marquee-item">Strength Zone</span>
+    <span class="marquee-item">Nutrition Guidance</span>
+    <span class="marquee-item">Smart Entry</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label reveal">Who We Are</div>
+      <h2 class="section-title reveal rd1">Redefining Fitness<br>in <em>Bahrain</em></h2>
+      <p class="reveal rd2">
+        Madan Fitness Gym is Bahrain's premium fitness destination — built for those who
+        refuse to compromise on quality, coaching, or results. Our facility combines
+        state-of-the-art equipment with an elite team of certified coaches.
+      </p>
+      <p class="reveal rd2">
+        From our dedicated Ladies Gym to our open mixed training floor, every space is
+        thoughtfully designed to inspire peak performance and deliver transformative results
+        for members at every level.
+      </p>
+      <a href="#programs" class="btn-link reveal rd3">Explore Programs →</a>
+    </div>
+
+    <div class="about-visual reveal rd2">
+      <div class="about-stat-badge">
+        <span class="num">5+</span>
+        <span class="lbl">Years in Bahrain</span>
+      </div>
+      <div class="about-img">
+        <div class="img-inner">
+          <span class="img-icon">🏋️</span>
+          <span class="img-badge">Main Training Floor</span>
+        </div>
+      </div>
+      <div class="about-img">
+        <div class="img-inner" style="background: linear-gradient(160deg, #060c1c 0%, #081a2a 60%, #0d0d0d 100%);">
+          <span class="img-icon">💪</span>
+          <span class="img-badge">Strength Zone</span>
+        </div>
+      </div>
+      <div class="about-img">
+        <div class="img-inner" style="background: linear-gradient(160deg, #060c1c 0%, #101a28 60%, #0d0d0d 100%);">
+          <span class="img-icon">🏃</span>
+          <span class="img-badge">Cardio Zone</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs" style="padding: 120px 5%;">
+  <div class="programs-header">
+    <div>
+      <div class="section-label reveal">What We Offer</div>
+      <h2 class="section-title reveal rd1">Our <em>Programs</em></h2>
+    </div>
+    <a href="#contact" class="btn-link reveal">All Services →</a>
+  </div>
+  <div class="programs-grid">
+    <div class="program-card reveal">
+      <span class="program-icon">🏋️</span>
+      <h3 class="program-title">Personal Training</h3>
+      <p class="program-desc">One-on-one certified coaching tailored to your individual goals and schedule, built entirely around you.</p>
+    </div>
+    <div class="program-card reveal rd1">
+      <span class="program-icon">👥</span>
+      <h3 class="program-title">Group Classes</h3>
+      <p class="program-desc">Yoga, spin, strength — energising group sessions designed for all fitness levels and abilities.</p>
+    </div>
+    <div class="program-card reveal rd2">
+      <span class="program-icon">⚡</span>
+      <h3 class="program-title">CrossFit</h3>
+      <p class="program-desc">High-intensity functional training led by certified CrossFit coaches. Push your limits every single day.</p>
+    </div>
+    <div class="program-card reveal rd3">
+      <span class="program-icon">🥗</span>
+      <h3 class="program-title">Nutrition Guidance</h3>
+      <p class="program-desc">Expert dietary advice and personalised meal planning to complement your training and accelerate results.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="sitem"><span class="snum">5+</span><span class="slbl">Years Experience</span></div>
+  <div class="sitem"><span class="snum">1,200+</span><span class="slbl">Active Members</span></div>
+  <div class="sitem"><span class="snum">20+</span><span class="slbl">Expert Trainers</span></div>
+  <div class="sitem"><span class="snum">8+</span><span class="slbl">Programs</span></div>
+  <div class="sitem"><span class="snum">100%</span><span class="slbl">Commitment</span></div>
+</div>
+
+<!-- BRANCHES -->
+<section class="branches" id="branches">
+  <div class="branches-header">
+    <div>
+      <div class="section-label reveal">Our Location</div>
+      <h2 class="section-title reveal rd1">Find Us in <em>Bahrain</em></h2>
+    </div>
+    <a href="https://maps.google.com/?q=Rd+No+3513+Manama+335+Bahrain" target="_blank" class="btn-link reveal">Get Directions →</a>
+  </div>
+  <div class="branches-grid">
+    <div class="branch-card reveal">
+      <div class="branch-img">
+        <div class="branch-img-bg b1bg">🏟️</div>
+        <div class="branch-badge badge-gold">★ Main Branch</div>
+      </div>
+      <div class="branch-info">
+        <h3 class="branch-name">Madan Fitness Gym</h3>
+        <div class="branch-meta">
+          <div class="branch-meta-item"><span class="ico">📍</span> Rd No 3513, Manama 335, Bahrain</div>
+          <div class="branch-meta-item"><span class="ico">📞</span> <a href="tel:+97332020239">+973 3202 0239</a></div>
+          <div class="branch-meta-item"><span class="ico">🕐</span> Sat–Thu: 6AM–11PM &nbsp;|&nbsp; Fri: 8AM–10PM</div>
+        </div>
+        <div class="branch-tags">
+          <span class="tag">Ladies Gym</span>
+          <span class="tag">Mixed Floor</span>
+          <span class="tag">CrossFit</span>
+          <span class="tag">Personal Training</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="branch-card reveal rd1">
+      <div class="branch-img">
+        <div class="branch-img-bg b2bg">🏋️</div>
+        <div class="branch-badge badge-white">Open Now</div>
+      </div>
+      <div class="branch-info">
+        <h3 class="branch-name">Strength & Cardio Wing</h3>
+        <div class="branch-meta">
+          <div class="branch-meta-item"><span class="ico">📍</span> Rd No 3513, Manama 335, Bahrain</div>
+          <div class="branch-meta-item"><span class="ico">📞</span> <a href="tel:+97332020239">+973 3202 0239</a></div>
+          <div class="branch-meta-item"><span class="ico">🕐</span> Sat–Thu: 6AM–11PM &nbsp;|&nbsp; Fri: 8AM–10PM</div>
+        </div>
+        <div class="branch-tags">
+          <span class="tag">Strength Zone</span>
+          <span class="tag">Group Classes</span>
+          <span class="tag">Nutrition Guidance</span>
+          <span class="tag">Smart Entry</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-banner-content">
+    <div class="deco-line"></div>
+    <div class="section-label" style="justify-content:center;">Bahrain's Premier Gym</div>
+    <h2 class="section-title reveal" style="text-align:center;">Your Transformation<br><em>Starts Today</em></h2>
+    <p class="reveal rd1">Join a community of driven individuals committed to becoming the best version of themselves.</p>
+    <div class="hero-btns reveal rd2">
+      <a href="#contact" class="btn-primary">Get Started</a>
+      <a href="#membership" class="btn-outline">View Plans</a>
+    </div>
+  </div>
+</div>
+
+<!-- MEMBERSHIP -->
+<section class="membership" id="membership">
+  <div class="membership-header">
+    <div class="section-label reveal">Plans</div>
+    <h2 class="section-title reveal rd1">Membership <em>Options</em></h2>
+  </div>
+  <div class="plans-grid">
+    <div class="plan-card reveal">
+      <div class="plan-tier">Standard</div>
+      <div class="plan-name">Classic</div>
+      <ul class="plan-features">
+        <li>Gym floor access</li>
+        <li>Cardio &amp; strength zones</li>
+        <li>Smart entry system</li>
+        <li>Member app access</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-outline">Enquire Now</a>
+    </div>
+    <div class="plan-card featured reveal rd1">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-tier">Premium</div>
+      <div class="plan-name">Elite</div>
+      <ul class="plan-features">
+        <li>All floor access</li>
+        <li>Ladies gym included</li>
+        <li>2 group classes / week</li>
+        <li>Nutrition guidance</li>
+        <li>Monthly assessment</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-filled">Join Now</a>
+    </div>
+    <div class="plan-card reveal rd2">
+      <div class="plan-tier">Exclusive</div>
+      <div class="plan-name">VIP</div>
+      <ul class="plan-features">
+        <li>Unlimited class access</li>
+        <li>PT sessions included</li>
+        <li>Dedicated coach</li>
+        <li>Priority booking</li>
+        <li>Custom meal plan</li>
+      </ul>
+      <a href="#contact" class="btn-plan btn-plan-outline">Enquire Now</a>
+    </div>
+  </div>
+  <div class="plans-link reveal">
+    <a href="#contact">Contact us for pricing &amp; full plan details →</a>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<div class="contact-strip" id="contact">
+  <div>
+    <h3>Ready to Transform?</h3>
+    <p>Join Bahrain's premier fitness community today</p>
+    <a href="tel:+97332020239" class="btn-dark">Call Us Now</a>
+  </div>
+  <div class="c-divider"></div>
+  <div class="contact-right">
+    <div class="contact-item"><strong>📞</strong> <a href="tel:+97332020239">+973 3202 0239</a></div>
+    <div class="contact-item"><strong>📍</strong> Rd No 3513, Manama 335, Bahrain</div>
+    <div class="contact-item"><strong>🌐</strong> madanfitness.co</div>
+    <div class="contact-item"><strong>📸</strong> @madanfitness</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="footer-brand-name">MADAN FITNESS GYM</span>
+      <span class="footer-brand-sub">Premier Fitness · Bahrain</span>
+      <p>Bahrain's premium fitness destination. World-class equipment, elite coaching, and a community committed to excellence and real results.</p>
+      <div class="footer-socials">
+        <a class="social-btn" href="#" title="Instagram">IG</a>
+        <a class="social-btn" href="#" title="Facebook">FB</a>
+        <a class="social-btn" href="#" title="WhatsApp">WA</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#branches">Our Branch</a></li>
+        <li><a href="#membership">Membership</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#programs">Personal Training</a></li>
+        <li><a href="#programs">Group Classes</a></li>
+        <li><a href="#programs">CrossFit</a></li>
+        <li><a href="#programs">Nutrition Guidance</a></li>
+        <li><a href="#programs">Ladies Gym</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+97332020239">+973 3202 0239</a></li>
+        <li><a href="#">madanfitness.co</a></li>
+        <li><a href="https://maps.google.com/?q=Rd+No+3513+Manama+335+Bahrain" target="_blank">Rd No 3513</a></li>
+        <li><a href="https://maps.google.com/?q=Rd+No+3513+Manama+335+Bahrain" target="_blank">Manama 335, Bahrain</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Madan Fitness Gym — All Rights Reserved · Kingdom of Bahrain</span>
+    <span>Built with excellence in mind</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT BUTTON -->
+<a class="whatsapp-float" href="https://wa.me/97332020239" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <span class="whatsapp-tooltip">Chat with us</span>
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.002 2C8.269 2 2 8.269 2 16.002c0 2.49.651 4.826 1.786 6.853L2 30l7.34-1.768A13.935 13.935 0 0016.002 30C23.731 30 30 23.731 30 16.002 30 8.269 23.731 2 16.002 2zm0 25.447a11.4 11.4 0 01-5.808-1.588l-.416-.248-4.355 1.05 1.073-4.24-.271-.434A11.386 11.386 0 014.553 16c0-6.32 5.13-11.447 11.449-11.447S27.447 9.68 27.447 16c0 6.32-5.128 11.447-11.445 11.447zm6.28-8.562c-.344-.172-2.037-1.005-2.352-1.12-.316-.114-.547-.172-.777.172-.23.345-.89 1.12-1.09 1.35-.2.23-.4.258-.745.086-.344-.172-1.453-.535-2.767-1.708-1.023-.912-1.713-2.037-1.913-2.382-.2-.344-.022-.53.15-.702.155-.155.344-.403.516-.604.172-.2.23-.344.344-.574.115-.23.057-.43-.028-.603-.086-.172-.777-1.872-1.064-2.563-.28-.673-.564-.58-.777-.59l-.662-.012c-.23 0-.603.086-.918.43-.316.345-1.206 1.178-1.206 2.872 0 1.694 1.234 3.33 1.406 3.56.172.23 2.428 3.707 5.882 5.198.823.355 1.464.568 1.964.727.825.263 1.576.226 2.17.137.662-.098 2.037-.833 2.323-1.637.287-.804.287-1.493.2-1.637-.086-.144-.316-.23-.66-.402z"/>
+  </svg>
+</a>
+
+<script>
+  // ── CAROUSEL ──
+  const slides = document.querySelectorAll('.slide');
+  const dotsWrap = document.getElementById('dots');
+  let cur = 0;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => go(i);
+    dotsWrap.appendChild(d);
+  });
+
+  function go(n) {
+    slides[cur].classList.remove('active');
+    dotsWrap.children[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    dotsWrap.children[cur].classList.add('active');
+  }
+
+  setInterval(() => go((cur + 1) % slides.length), 4500);
+
+  // ── MOBILE MENU ──
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ── SCROLL REVEAL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => revObs.observe(r));
+
+  // ── COUNTER ANIMATION ──
+  const counters = document.querySelectorAll('[data-target]');
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = +el.dataset.target;
+      const suffix = el.dataset.suffix || '';
+      let val = 0;
+      const inc = target / 60;
+      const t = setInterval(() => {
+        val += inc;
+        if (val >= target) {
+          el.textContent = target.toLocaleString() + suffix;
+          clearInterval(t);
+        } else {
+          el.textContent = Math.floor(val).toLocaleString() + suffix;
+        }
+      }, 16);
+      cntObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => cntObs.observe(c));
+
+  // ── NAVBAR SCROLL ──
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').style.background =
+      window.scrollY > 60 ? 'rgba(8,8,8,0.98)' : 'rgba(8,8,8,0.92)';
+  });
+
+  // ── CLOSE MENU ON OUTSIDE CLICK ──
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('mobileMenu');
+    if (menu.classList.contains('open') && !menu.contains(e.target) && !e.target.closest('.hamburger')) {
+      menu.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
